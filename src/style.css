@@ -55,3 +55,50 @@ article figure{margin:32px 0}
 .plate{flex-direction:column}
 .grid img{aspect-ratio:1.6}
 }
+.directory{max-width:990px;margin:0 auto}
+.directory h2{margin:1.6em 0 .65em}
+.person,.grant,.members,.names{border-top:1px solid #cfc6b8}
+.person,.grant{display:grid;grid-template-columns:38% 1fr;gap:5%;padding:26px 0;align-items:center}
+.directory h3{font:normal 29px/1.2 Georgia,serif;letter-spacing:-.025em;margin:0 0 6px}
+.person a{text-decoration-color:#c6ac9e;text-decoration-thickness:1px}
+.person span{font:18px Arial;color:#92391f}
+.directory strong{display:block;font:600 15px/1.45 Arial,sans-serif;color:#913b23}
+.directory p{margin:0;font-size:19px}
+.names{list-style:none;columns:3;column-gap:2rem;padding:24px 0;margin:0}
+.names li{break-inside:avoid;padding:4px 0}
+.partners{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;margin-top:26px}
+.mark{background:white;display:grid;place-items:center;padding:26px;text-align:center;min-height:136px;grid-column:span 2}
+.mark img{width:100%;height:82px;object-fit:contain}
+.partners .mark:nth-child(-n+2),.partners .mark:nth-last-child(-n+2){grid-column:span 3}
+.grant{grid-template-columns:32% 1fr;padding:38px 0}
+.grant .mark{grid-column:auto}
+.grant h3{margin:6px 0 14px}
+.contact{border-top:2px solid #963b23;text-align:center;margin-top:44px}
+.contact h2{margin-top:1em}
+@media(max-width:800px){
+.names{columns:2}
+.partners{grid-template-columns:1fr 1fr}
+.partners .mark:nth-child(n){grid-column:auto}
+.partners .mark:last-child{grid-column:1/-1}
+}
+@media(max-width:620px){
+.person,.grant,.partners{display:block}
+.person p,.grant strong{margin-top:14px}
+.names{columns:1}
+.mark{margin-bottom:3px}
+.directory h3{font-size:26px}
+.directory p{font-size:18px}
+.sub{gap:6px 20px}
+}
+.members small{display:block;color:#92391f;font:14px/1.4 Arial,sans-serif}
+.members a{text-decoration-color:#c6ac9e}
+.brand img{border-radius:50%;background:white;padding:4px}
+.team-intro{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;max-width:990px;margin:40px auto 0;gap:5%}
+.team-intro img{width:100%;display:block}
+.team-intro p{font-size:clamp(20px,2.1vw,26px);line-height:1.48;margin:0}
+.mark:is(.nyu,.pavia,.etru){background:#000}
+@media(max-width:680px){
+.team-intro{display:block;margin-top:28px}
+.team-intro p{margin-top:22px}
+.partners .mark img{min-width:0}
+}

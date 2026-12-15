@@ -15,14 +15,16 @@ const nav = [['about','About'],...sections]
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
 <a class="brand" href={url()}>
-<img src={url()+"images/logo.webp"} alt="" width="68" height="72"/> The Antefixa Project</a>
+<img src={url()+"images/antefixa.jpg"} alt="" width="68" height="72"/> The Antefixa Project</a>
 <nav aria-label="Main">{nav.map(([slug,name])=><a href={url(slug)} aria-current={section===slug?'true':undefined}>{name}</a>)}</nav>
 </div></header>
 <main class="wrap" id="main">
-{section==='about' ? <nav class="sub" aria-label="About"><a href={url('about/the-project')} aria-current={title==='The Project'?'page':undefined}>The Project</a><a href={url('about/the-site')} aria-current={title==='The Site'?'page':undefined}>The Site</a></nav> :
+{section==='about' ? <nav class="sub" aria-label="About"><a href={url('about/the-project')} aria-current={title==='The Project'?'page':undefined}>The Project</a><a href={url('about/the-site')} aria-current={title==='The Site'?'page':undefined}>The Site</a>
+<a href={url('about/team-and-collaborators')} aria-current={title==='Team and Collaborators'?'page':undefined}>Team and Collaborators</a>
+<a href={url('about/support-us')} aria-current={title==='Support Us'?'page':undefined}>Support Us</a></nav> :
 parent && <a class="back" href={url(section)}>← {parent}</a>}
 <h1>{title}</h1>
 <slot/>
 </main>
-<footer><div class="wrap">© The Antefixa Project <a href={url("about/the-site")}>Guide to the site →</a></div></footer>
+<footer><div class="wrap">© The Antefixa Project <nav aria-label="Footer"><a href={url('about/team-and-collaborators')}>Team and Collaborators</a><a href={url('about/support-us')}>Support Us</a></nav></div></footer>
 </body></html>

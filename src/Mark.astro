@@ -1,0 +1,9 @@
+---
+import {institutions} from './people'
+import {url} from './site'
+const {id} = Astro.props
+const file='marks/'+id+(id==='neh'?'.jpg':'.png')
+---
+<div class:list={['mark',id]}>
+<img src={url()+file} alt={institutions[id]}/>
+</div>
