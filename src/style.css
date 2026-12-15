@@ -126,10 +126,10 @@ article figure{margin:32px 0}
 main.home{padding-top:clamp(42px,4.6vw,64px)}
 .home h1{margin:0 0 clamp(24px,2.2vw,32px)}
 /* Front clay spans 2592px. Reverse spans about y=111–1738, excluding the mount. */
-.antemnae div{position:relative;aspect-ratio:4460/3190;overflow:hidden}
+.antemnae div{position:relative;aspect-ratio:4460/3480;overflow:hidden}
 .antemnae img{position:absolute;display:block;height:auto}
 .antemnae .front{width:40.2%;left:0;top:0}
-.antemnae .back-view{width:67.61%;left:36.9%;top:-5.54%}
+.antemnae .back-view{width:67.61%;left:36.9%;top:3.25%}
 main h1,main h2{text-wrap:balance}
 main p{text-wrap:pretty}
 main>.intro+article>h2:first-child,.directory>h2:first-child{margin-top:0}
