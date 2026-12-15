@@ -1,5 +1,5 @@
 :root{
-  --lapis:#103393;
+  --lapis:#102f5b;
   --blue:#14549a;
   --red:#a63543;
 }
@@ -118,7 +118,7 @@ article figure{margin:32px 0}
 .dropdown a:is(:hover,:focus-visible){background:#244f88}
 @media(max-width:900px){.bar{flex-direction:column;gap:10px}.bar nav{justify-content:center}}
 @media(max-width:600px){.bar nav{gap:3px 15px}}
-.geography{grid-template-columns:38% 1fr;max-width:var(--measure)}
+.geography{align-items:start;grid-template-columns:38% 1fr;max-width:var(--measure)}
 .geography h2{margin-top:0}
 .geography p{font-size:inherit;line-height:1.6;margin-bottom:1em}
 
