@@ -1,19 +1,16 @@
 export const sections = [
-  ['object-library','Object Library','Start with a single antefix. A record will bring together photographs, dimensions, material, date, findspot and museum inventory number.'],
-  ['exploration','Exploration','Compare objects by geography, time or morphology. Look for a recurring shape across different places, or compare the faces made in one region over time.'],
-  ['explanation','Explanation','Read essays about how roof ornaments were made and used. Links to individual objects will let you look closely at the evidence behind an interpretation.'],
-  ['expansion','Expansion','Follow the steps behind the research, from photography and 3D recording to the analysis of clay. These guides will help other collections contribute comparable records.']
+  ['object-library','Object Library','Open a record for one sculpture. Its findspot, date and publication history will sit alongside photographs, a 3D model and observations about the clay and surviving color.'],
+  ['exploration','Exploration','Follow a form from one sanctuary to another on a map. Use the timeline to narrow the dates, or compare shapes in three dimensions to see where two faces differ.'],
+  ['explanation','Explanation','Read essays about the people who made sacred buildings. Links back to objects and comparisons will let you examine the evidence for each argument.'],
+  ['expansion','Expansion','Learn how the team records surfaces, builds models and analyzes clay. Shared procedures will help other researchers make comparable observations and extend the study.']
 ]
 export const studies = [
   ['geography','Geography'], ['time','Time'], ['object-morphology','Object Morphology']
 ]
 export const pictures = {
-  253581: 'Painted Gorgon, Tarentum, ca. 540 BCE',
-  250968: 'Gorgon, Tarentum, second half of the 5th century BCE',
-  248338: 'Head of Medusa, South Italy, 4th century BCE',
-  248379: 'Head of Medusa, South Italy, 4th century BCE',
-  251423: 'Head of a satyr, Etruscan, 5th century BCE',
-  252929: 'Head of Medusa, Etruscan, 6th century BCE',
-  248487: 'Roman terracotta antefix, late 1st century BCE to early 1st century CE'
+  falerii: 'Eight satyr fragments from Falerii above their corresponding 3D models',
+  clay: 'Rock and mineral grains in the fired clay under magnification',
+  surface: 'Traces of red ochre, white slip and blue pigment under magnification',
+  moulds: 'Two terracotta moulds from Falerii depicting a satyr and Juno Sospita'
 }
 export const url = (path='') => import.meta.env.BASE_URL.replace(/\/$/,'') + '/' + path + (path ? '/' : '')

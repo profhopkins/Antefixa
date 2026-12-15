@@ -9,7 +9,7 @@ header,footer{background:#22211f;color:#fffaf0}
 .bar,nav,.brand,footer div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .bar{min-height:98px;gap:18px;padding:18px 0}
 .brand{font-size:30px;letter-spacing:-1px;gap:12px}
-svg,header a:hover,header [aria-current],footer a:hover{color:#f1a47e}
+header a:hover,header [aria-current],footer a:hover{color:#f1a47e}
 nav,.next,.back,footer,figcaption{font:15px/1.5 Arial,sans-serif}
 nav{gap:clamp(16px,2.5vw,42px)}
 nav a,.brand,.grid a{text-decoration:none}
@@ -24,10 +24,7 @@ h2{font-size:clamp(30px,3vw,42px);margin:1.3em 0 .45em}
 p{margin:.2em 0 1em}
 .intro{font-size:clamp(20px,2vw,26px);line-height:1.45;text-align:center;max-width:790px;margin:0 auto 38px}
 figure{margin:0}
-.plate{display:flex;gap:3px}
-.plate img{width:0;flex:1;object-fit:cover;height:clamp(145px,32vw,395px)}
 figcaption{font-size:13px;color:#615a52;margin-top:12px}
-figcaption a{text-decoration-color:#b6ada2}
 article{max-width:740px;margin:auto}
 .next{display:block;margin:36px auto 0;width:fit-content;font-weight:bold;font-size:17px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:54px}
@@ -46,6 +43,15 @@ body{font-size:18px}
 nav{font-size:14px;gap:2px 16px}
 main.wrap{padding:26px 0 60px}
 .grid{grid-template-columns:1fr}
-.plate img{height:36vw}
 footer div{gap:12px}
+}
+.brand img{object-fit:contain}
+.plate{display:flex;gap:8px;align-items:center}
+.plate img{flex:1;min-width:0;width:100%;height:auto}
+article figure{margin:32px 0}
+.grid section:nth-child(2) img{object-position:40% center}
+@media(max-width:600px){
+.brand img{width:50px;height:54px}
+.plate{flex-direction:column}
+.grid img{aspect-ratio:1.6}
 }

@@ -15,10 +15,7 @@ const nav = [['about','About'],...sections]
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
 <a class="brand" href={url()}>
-<svg width="46" height="48" viewBox="-24 -25 48 50" fill="currentColor" aria-hidden="true">
-{[-64,-43,-22,0,22,43,64].map(a=><path transform={'translate(0 9) rotate('+a+')'} d={'M0 -3 Q-6 -19 0 '+(-31+Math.abs(a)*.16)+' Q6 -19 0 -3'}/>)}
-<path d="M-20 15H20M-16 20H16M0 14C-23 14 -14 3 -9 8Q-8 11 -11 10M0 14C23 14 14 3 9 8Q8 11 11 10" stroke="currentColor" stroke-width="2" fill="none"/>
-</svg>The Antefixa Project</a>
+<img src={url()+"images/logo.webp"} alt="" width="68" height="72"/> The Antefixa Project</a>
 <nav aria-label="Main">{nav.map(([slug,name])=><a href={url(slug)} aria-current={section===slug?'true':undefined}>{name}</a>)}</nav>
 </div></header>
 <main class="wrap" id="main">
@@ -27,5 +24,5 @@ parent && <a class="back" href={url(section)}>← {parent}</a>}
 <h1>{title}</h1>
 <slot/>
 </main>
-<footer><div class="wrap">© The Antefixa Project <span>Photography from <a href="https://www.metmuseum.org/about-the-met/policies-and-documents/open-access">The Metropolitan Museum of Art · Open Access</a></span></div></footer>
+<footer><div class="wrap">© The Antefixa Project <a href={url("about/the-site")}>Guide to the site →</a></div></footer>
 </body></html>
