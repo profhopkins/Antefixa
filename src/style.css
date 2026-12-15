@@ -4,7 +4,7 @@
   --red:#a63543;
 }
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:#202b3b;font:1.0625rem/1.6 Georgia,serif;display:flex;flex-direction:column;min-height:100vh}
+body{margin:0;background:#fff;color:#202b3b;font:1.0625rem/1.6 "EB Garamond",Georgia,serif;display:flex;flex-direction:column;min-height:100vh}
 .wrap{width:min(1140px,90%);margin:auto}
 a{color:inherit;text-underline-offset:4px}
 a:hover{color:var(--red)}
@@ -13,7 +13,7 @@ a:hover{color:var(--red)}
 header,footer{background:var(--lapis);color:#fff}
 .bar,nav,.brand,.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .bar{min-height:80px;gap:18px;padding:12px 0}
-.brand{font-size:25px;letter-spacing:-1px;gap:12px}
+.brand{font-size:25px;letter-spacing:normal;gap:12px}
 header a:hover,header [aria-current],footer a:hover{color:#aee4ff}
 nav,.next,.back,footer,figcaption{font:15px/1.5 Arial,sans-serif}
 nav{gap:clamp(16px,2.5vw,42px)}
@@ -23,7 +23,7 @@ nav a:hover,[aria-current]{border-color:currentColor}
 main.wrap{--measure:700px;--space:clamp(24px,3vw,34px);max-width:960px;flex:1;margin:0 auto;padding:32px 0 64px}
 .sub{justify-content:center;margin-bottom:24px}
 .sub [aria-current],.next,.back,.grid a{color:var(--blue)}
-h1,h2,.directory h3{color:var(--lapis);font-weight:400;line-height:1.12;letter-spacing:-.023em}
+h1,h2,.directory h3{color:var(--lapis);font-weight:400;line-height:1.12;letter-spacing:normal}
 h1{text-align:center;font-size:clamp(2rem,4vw,3.25rem);margin:6px 0 18px}
 h2{font-size:clamp(1.5rem,2.5vw,1.875rem);margin:var(--space) 0 .5em}
 p{margin:.2em 0 1em}
@@ -63,7 +63,7 @@ article figure{margin:32px 0}
 .directory h2{margin:var(--space) 0 .5em}
 .person,.grant,.members,.names{border-top:1px solid #cbd6e4}
 .person,.grant{display:grid;grid-template-columns:38% 1fr;gap:5%;padding:20px 0;align-items:center}
-.directory h3{font:normal 23px/1.2 Georgia,serif;letter-spacing:-.025em;margin:0 0 6px}
+.directory h3{font:normal 23px/1.2 "EB Garamond",Georgia,serif;letter-spacing:normal;margin:0 0 6px}
 .person a{text-decoration-color:#8aa9ce;text-decoration-thickness:1px}
 .person span{font:18px Arial;color:var(--blue)}
 .directory strong{display:block;font:600 14px/1.45 Arial,sans-serif;color:var(--blue)}
@@ -123,9 +123,13 @@ article figure{margin:32px 0}
 .geography p{font-size:inherit;line-height:1.6;margin-bottom:1em}
 
 
-.antemnae div{display:grid;grid-template-columns:46fr 54fr;align-items:center;background:black;padding:2.5%}
-.antemnae img{display:block;width:100%;height:auto}
-.antemnae img:first-child{width:88%;justify-self:center}
+main.home{padding-top:clamp(42px,4.6vw,64px)}
+.home h1{margin:0 0 clamp(24px,2.2vw,32px)}
+/* Front clay spans 2592px. Reverse spans about y=111–1738, excluding the mount. */
+.antemnae div{position:relative;aspect-ratio:4460/3190;overflow:hidden}
+.antemnae img{position:absolute;display:block;height:auto}
+.antemnae .front{width:40.2%;left:0;top:0}
+.antemnae .back-view{width:67.61%;left:36.9%;top:-5.54%}
 main h1,main h2{text-wrap:balance}
 main p{text-wrap:pretty}
 main>.intro+article>h2:first-child,.directory>h2:first-child{margin-top:0}
@@ -147,16 +151,6 @@ main>.intro+article>h2:first-child,.directory>h2:first-child{margin-top:0}
   .dropdown div{max-width:65vw}
 }
 
-/* A narrow painted border below the masthead. */
-header::after{
-  content:"";
-  display:block;
-  height:6px;
-  background:
-    linear-gradient(135deg,transparent 75%,#83c9de 75%) 0 0/16px 6px,
-    linear-gradient(225deg,transparent 75%,#83c9de 75%) 0 0/16px 6px,
-    #2163a4;
-}
 .brand img{width:54px;height:56px}
 .sub [aria-current]{color:var(--red)}
 main a:hover,.grid a:hover,.next:hover{color:var(--red)}
@@ -181,7 +175,8 @@ footer{border-top:3px solid var(--blue)}
   .footer-info nav{justify-content:center;gap:4px 12px}
   .universities{width:180px}
 }
-.funding{max-width:var(--measure);margin:var(--space) auto 0;border-top:1px solid #b7c8dd;display:grid;grid-template-columns:repeat(2,minmax(0,210px));justify-content:center;gap:22px 8%}
+.funding{max-width:var(--measure);margin:clamp(46px,4.5vw,64px) auto 0;border-top:1px solid #b7c8dd;display:grid;grid-template-columns:repeat(2,minmax(0,210px));justify-content:center;gap:22px 8%}
 .funding h2{grid-column:1/-1;text-align:center;font-size:1.45rem;margin:26px 0 0}
 .funding .mark{grid-column:auto;min-height:0;padding:0}
 .funding .mark img{height:clamp(62px,16vw,88px)}
+.brand span::first-letter,.the-title::first-letter{font-size:1.055em;letter-spacing:.025em;line-height:1}

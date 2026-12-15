@@ -1,5 +1,7 @@
 ---
 import {sections,url} from './site'
+import '@fontsource/eb-garamond/latin-400.css'
+import '@fontsource/eb-garamond/latin-400-italic.css'
 import './style.css'
 const {title,section='',parent} = Astro.props
 const about = [['about/the-project','The Project'],['about/the-site','The Site'],['about/team-and-collaborators','Team and Collaborators']]
@@ -16,7 +18,7 @@ const research = sections.filter(([slug])=>slug!=='object-library')
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
 <a class="brand" href={url()}>
-<img src={url()+"images/antefixa.jpg"} alt="" width="68" height="72"/> The Antefixa Project</a>
+<img src={url()+"images/antefixa.jpg"} alt="" width="68" height="72"/><span>The Antefixa Project</span></a>
 <nav aria-label="Main">
 <details class="dropdown" name="main-menu">
 <summary class:list={{active:section==='about'}}>About</summary>
@@ -46,12 +48,12 @@ const research = sections.filter(([slug])=>slug!=='object-library')
   })
   }
 </script>
-<main class="wrap" id="main">
+<main class:list={["wrap",{home:!section}]} id="main">
 {section==='about' ? <nav class="sub" aria-label="About">
 {about.map(([slug,name])=><a href={url(slug)} aria-current={title===name?'page':undefined}>{name}</a>)}
 </nav> :
 parent && <a class="back" href={url(section)}>← {parent}</a>}
-<h1>{title}</h1>
+<h1 class:list={{"the-title":title.startsWith("The ")}}>{title}</h1>
 <slot/>
 </main>
 <footer>
