@@ -10,7 +10,7 @@ export const studies = [
 export const pictures = {
   fragments: 'Three terracotta fragments against black, with painted eyes, a patterned surface and a head with deeply modelled curls',
   necklaces: 'Overlaid models of female heads showing differences in the alignment of necklaces and bases',
-  'central-italy': 'Map of central Italy with sites marked from Perusia in the north to Minturnae in the south',
+  'central-italy': 'Relief map of central Italy showing project sites from Arezzo and Perugia to Rome and Circeo',
   cerveteri: 'Painted antefix from Cerveteri with a female head framed by red and cream volutes',
   falerii: 'Eight satyr fragments from Falerii above their corresponding 3D models',
   clay: 'Rock and mineral grains in the fired clay under magnification',

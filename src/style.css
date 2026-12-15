@@ -103,16 +103,16 @@ article figure{margin:32px 0}
 .partners .mark img{min-width:0}
 }
 .bar nav{gap:4px 21px}
-.about-menu{position:relative}
-.about-menu summary{cursor:pointer;list-style:none;padding:6px 0;border-bottom:2px solid transparent}
-.about-menu summary::-webkit-details-marker{display:none}
-.about-menu summary::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 2px 3px 9px}
-.about-menu[open] summary::after{transform:rotate(225deg);margin-bottom:0}
-.about-menu summary:is(.active,:hover),.about-menu[open] summary{color:#f1a47e;border-color:currentColor}
-.about-menu div{position:absolute;z-index:5;top:calc(100% + 6px);left:-12px;min-width:158px;background:#22211f;padding:6px;box-shadow:0 8px 18px #0003}
-.about-menu a{display:block;padding:11px 14px;border:0}
-.about-menu a:is(:hover,:focus-visible){background:#403934}
-@media(max-width:1200px){.bar{flex-direction:column;gap:10px}.bar nav{justify-content:center}}
+.dropdown{position:relative}
+.dropdown summary{cursor:pointer;list-style:none;padding:6px 0;border-bottom:2px solid transparent}
+.dropdown summary::-webkit-details-marker{display:none}
+.dropdown summary::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 2px 3px 9px}
+.dropdown[open] summary::after{transform:rotate(225deg);margin-bottom:0}
+.dropdown summary:is(.active,:hover),.dropdown[open] summary{color:#f1a47e;border-color:currentColor}
+.dropdown div{position:absolute;z-index:5;top:calc(100% + 6px);left:-12px;width:max-content;min-width:158px;background:#22211f;padding:6px;box-shadow:0 8px 18px #0003}
+.dropdown a{display:block;padding:11px 14px;border:0}
+.dropdown a:is(:hover,:focus-visible){background:#403934}
+@media(max-width:900px){.bar{flex-direction:column;gap:10px}.bar nav{justify-content:center}}
 @media(max-width:600px){.bar nav{gap:3px 15px}}
 .geography{grid-template-columns:38% 1fr;max-width:var(--measure)}
 .geography h2{margin-top:0}
@@ -132,4 +132,13 @@ main>.intro+article>h2:first-child,.directory>h2:first-child{margin-top:0}
   .geography p{font-size:inherit}
   .team-intro p{margin-top:18px}
   .geography figure{max-width:360px;margin-inline:auto}
+}
+
+.dropdown.research div{left:auto;right:-12px}
+.grid img.map-thumb{object-fit:contain;background:#fff}
+.map-credit{font:13px/1.5 Arial,sans-serif;color:#615a52;margin-top:12px}
+@media(max-width:440px){
+  .bar nav{display:grid;grid-template-columns:auto auto;column-gap:28px}
+  .dropdown.research div{left:-12px;right:auto}
+  .dropdown div{max-width:65vw}
 }
