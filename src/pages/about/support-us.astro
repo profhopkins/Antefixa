@@ -4,18 +4,18 @@ import Mark from '../../Mark.astro'
 import {institutions} from '../../people'
 const grants = [
  ['neh','Collaborative Research','In 2024, the NEH awarded the project a Collaborative Research grant to expand the study of temple roofs across central Italy. The grant supported fieldwork and laboratory analysis before funding ended in April 2025.'],
- ['nyu','REBOOT','NYU’s Research Boost for Outstanding Talent grant supports renewed research on craft and mobility in central Italy. It brings together chemical measurements, 3D models and archaeological records so researchers can use machine learning to compare how artisans prepared clay across sites.'],
- ['loeb','Scientific analysis','The Loeb Classical Library Foundation supports the scientific study of architectural terracottas. By examining the minerals and other particles in fired clay, the team can compare the materials and techniques that craftspeople used at different sanctuaries.']
+ ['nyu','REBOOT','NYU’s Research Boost for Outstanding Talent grant supports the resumption of research on craft and mobility in central Italy. A principal undertaking is the preparation of linked archaeometric and morphological datasets for the application of machine learning to the study of ceramic production.'],
+ ['loeb','Scientific analysis','A grant from the Loeb Classical Library Foundation supports the scientific analysis of architectural terracottas, with particular attention to the mineral composition of ceramic fabrics and the preparation of clay mixtures.']
 ]
 ---
 <Layout title="Support Us" section="about/support-us">
-<p class="intro">Support for Antefixa gives researchers time with the objects, access to scientific instruments and the means to share what they learn.</p>
+<p>Grants to the Antefixa Project sustain the study of architectural terracottas in Italian collections, the scientific analysis of samples and the publication of our research.</p>
 <section class="directory">
-<h2>Our funding partners</h2>
+<h2>Research grants</h2>
 {grants.map(([id,grant,description])=><div class="grant"><Mark id={id}/><div>
 <strong>{grant}</strong><h3>{institutions[id]}</h3><p>{description}</p></div></div>)}
-<article class="contact"><h2>Support the next field season</h2>
-<p>A visit to a collection can bring a fragment into the study for the first time. To discuss supporting fieldwork, laboratory analysis or open access to the results, contact John Hopkins, Managing Director.</p>
+<article class="contact"><h2>Inquiries</h2>
+<p>For inquiries concerning support for fieldwork, laboratory research or the open-access publication of the corpus, please contact John Hopkins, Managing Director.</p>
 <a class="next" href="mailto:john.hopkins@nyu.edu?subject=Supporting%20the%20Antefixa%20Project">john.hopkins@nyu.edu ↗</a></article>
 </section>
 </Layout>

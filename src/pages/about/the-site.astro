@@ -1,15 +1,19 @@
 ---
 import Layout from '../../Layout.astro'
 import {sections,url,pictures} from '../../site'
-const ids=['moulds','falerii','surface','clay']
+const ids=['cerveteri','central-italy','moulds','clay']
 ---
 <Layout title="The Site" section="about">
-<p class="intro">The Antefixa Project is building an open digital publication where readers can follow an argument about ancient craft all the way back to the objects behind it.</p>
-<article><h2>Start with a satyr</h2>
-<p>Imagine finding a close match for a face from Falerii on a roof at another sanctuary. Could the two have come from the same mould? You’ll be able to compare the contours of their cheeks, check when each roof was in use and look for differences in the clay. A close match in shape and a difference in materials might lead you to ask whether a mould traveled between workshops.</p>
-<p>Each observation will stay connected to its object. That link matters when a date is uncertain, a pigment identification is tentative or only part of a face survives. It will also help researchers compare larger groups of objects without losing sight of the evidence for each one.</p>
-<h2>Four ways to use the site</h2>
-<p>These sections are in development. Each will offer a different starting point for the same research.</p></article>
+<p class="intro">We conceive of the site as an open scholarly publication in which the catalogue, the comparative study of objects and the interpretation of sacred craft are closely interdependent.</p>
+<div class="team-intro geography">
+<figure><img src={url()+'images/central-italy.jpg'} alt={pictures['central-italy']}/><figcaption>Central Italy. Sites under study in red.</figcaption></figure>
+<div><h2>Constituting the corpus</h2>
+<p>Excavation, collecting and the subsequent division of finds among museums have dispersed the remains of individual roofs. Conversely, a single collection may preserve several generations of sculpture from the same sanctuary.</p>
+<p>In reconstituting these groups, we distinguish the circumstances of an object’s recovery from its presumed place of manufacture. The latter is itself a subject of inquiry.</p></div>
+</div>
+<article><h2>Organization of the publication</h2>
+<p>The unit of the catalogue is the individual object. The unit of comparison varies. A study of mould use may concern only the face of a figure, while an inquiry into the preparation of clay may draw together samples from several sculptural types and a considerable number of sites.</p>
+<p>The following four sections are in preparation.</p></article>
 <div class="grid">{sections.map(([slug,label,description],i)=><section>
 <a href={url(slug)}><img src={url()+'images/'+ids[i]+'.jpg'} alt={pictures[ids[i]]}/><h2>{label} →</h2></a>
 <p>{description}</p></section>)}</div>

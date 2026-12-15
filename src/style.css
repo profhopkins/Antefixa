@@ -114,3 +114,7 @@ article figure{margin:32px 0}
 .about-menu a:is(:hover,:focus-visible){background:#403934}
 @media(max-width:1200px){.bar{flex-direction:column;gap:10px}.bar nav{justify-content:center}}
 @media(max-width:600px){.bar nav{gap:3px 15px}}
+.geography{grid-template-columns:40% 1fr}
+.geography h2{margin-top:0}
+.geography p{font-size:20px;line-height:1.6;margin-bottom:1em}
+.grid section:nth-child(2) img{object-position:center}

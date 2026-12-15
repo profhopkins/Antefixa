@@ -7,7 +7,7 @@ import {url} from '../../site'
 <Layout title="Team and Collaborators" section="about/team-and-collaborators">
 <div class="team-intro">
 <img src={url()+'images/team.jpg'} alt="Members of the Antefixa Project gathered in a courtyard"/>
-<p>How can we recognize the work of individual makers on an ancient roof? Our team brings together art historians, conservators, materials scientists and specialists in imaging and data to study the same fragments from different perspectives.</p>
+<p>The Antefixa Project is a collaboration between New York University and the Università di Pavia. Our research on architectural terracottas draws on the joint study of the same objects by art historians, archaeologists, conservators and materials scientists.</p>
 </div>
 <section class="directory">
 <h2>Project team</h2>
@@ -16,7 +16,7 @@ import {url} from '../../site'
 <p>{bio}</p></div>)}
 <ul class="names members">{members.map(name=><li>{name==='Giulia Moiraghi' ? <a href="https://terraeambiente.dip.unipv.it/it/ricerca-e-terza-missione/gruppi-e-linee-di-ricerca/scienze-della-terra-applicate/archeometria">{name} <span aria-hidden="true">↗</span><small>Archaeometry group, University of Pavia</small></a> : name}</li>)}</ul>
 <h2>Institutional partners</h2>
-<p>We thank the universities, museums, archaeological parks and heritage officials who make it possible to study these objects across collections.</p>
+<p>We are indebted to the directors, curators, conservators and archaeological officials who have made their collections and archives available for study and contributed to the interpretation of the material.</p>
 <div class="partners">{['nyu','pavia','etru','romano','parco','pact','lazio'].map(id=><Mark id={id}/>)}</div>
 <h2>Advisors and collaborators</h2>
 <ul class="names">{advisors.map(name=><li>{name}</li>)}</ul>

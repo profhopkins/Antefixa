@@ -1,13 +1,17 @@
 export const sections = [
-  ['object-library','Object Library','Open a record for one sculpture. Its findspot, date and publication history will sit alongside photographs, a 3D model and observations about the clay and surviving color.'],
-  ['exploration','Exploration','Follow a form from one sanctuary to another on a map. Use the timeline to narrow the dates, or compare shapes in three dimensions to see where two faces differ.'],
-  ['explanation','Explanation','Read essays about the people who made sacred buildings. Links back to objects and comparisons will let you examine the evidence for each argument.'],
-  ['expansion','Expansion','Learn how the team records surfaces, builds models and analyzes clay. Shared procedures will help other researchers make comparable observations and extend the study.']
+  ['object-library','Object Library','The catalogue brings together the provenance, archaeological context and publication history of each sculpture with the project’s documentation of its fabric, polychromy and morphology.'],
+  ['exploration','Exploration','Maps, chronologies and three-dimensional comparisons will permit separate inquiries into the distributions of sculptural types, materials and techniques.'],
+  ['explanation','Explanation','Essays on sacred craft in central Italy will link individual arguments to the objects, comparative series and analyses on which they depend.'],
+  ['expansion','Expansion','The publication of protocols for sampling, imaging and comparative analysis will allow colleagues working with other collections to assess and extend the corpus.']
 ]
 export const studies = [
   ['geography','Geography'], ['time','Time'], ['object-morphology','Object Morphology']
 ]
 export const pictures = {
+  fragments: 'Three terracotta fragments against black, with painted eyes, a patterned surface and a head with deeply modelled curls',
+  necklaces: 'Overlaid models of female heads showing differences in the alignment of necklaces and bases',
+  'central-italy': 'Map of central Italy with sites marked from Perusia in the north to Minturnae in the south',
+  cerveteri: 'Painted antefix from Cerveteri with a female head framed by red and cream volutes',
   falerii: 'Eight satyr fragments from Falerii above their corresponding 3D models',
   clay: 'Rock and mineral grains in the fired clay under magnification',
   surface: 'Traces of red ochre, white slip and blue pigment under magnification',

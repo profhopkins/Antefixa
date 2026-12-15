@@ -1,12 +1,12 @@
 const pavia = 'https://unipv.unifind.cineca.it/individual?uri=http%3A%2F%2Firises.unipv.it%2Fresource%2Fperson%2F'
 export const team = [
-  ['John Hopkins','Managing Director','An art historian at NYU, Hopkins studies the makers of ancient Italian architecture and coordinates research across the project’s collections.','https://ifa.nyu.edu/faculty/john-hopkins.html'],
-  ['Maria Pia Riccardi','Director of Material Science','At the University of Pavia, Riccardi studies the minerals in fired clay to trace how artisans selected and prepared their materials.',pavia+'663326'],
-  ['Emily Frank','Director of Conservation & Imaging','Frank brings conservation and 3D imaging together to identify traces of moulding, assembly and finishing.'],
-  ['Maya Musa','Associate Director of Materials Characterization','Musa examines the composition of terracottas to compare the clay mixtures used at different sanctuaries.',pavia+'1220797'],
-  ['Hannah Loughlin','Assistant Director of Imaging & Field Supervisor','Loughlin supervises fieldwork and helps the team capture detailed images of sculptures across collections.'],
-  ['Shikhar Malik','Research Software Engineer','Malik develops the software that researchers use to work with the project’s object data.'],
-  ['Josh Torres','Data Manager','Torres organizes the research records and maps the ancient sites where the sculptures were found.']
+  ['John Hopkins','Managing Director','A specialist in Italic architectural sculpture at New York University, Hopkins directs the project’s research and digital publication.','https://ifa.nyu.edu/faculty/john-hopkins.html'],
+  ['Maria Pia Riccardi','Director of Material Science','Riccardi directs the petrographic and mineralogical study of architectural terracottas at the Università di Pavia.',pavia+'663326'],
+  ['Emily Frank','Director of Conservation & Imaging','Frank directs the conservation study and three-dimensional documentation of the corpus, with particular attention to techniques of manufacture.'],
+  ['Maya Musa','Associate Director of Materials Characterization','Musa investigates the composition and preparation of ceramic fabrics in the project’s comparative study of production.',pavia+'1220797'],
+  ['Hannah Loughlin','Assistant Director of Imaging & Field Supervisor','Loughlin supervises fieldwork and the photographic and three-dimensional documentation of objects in Italian collections.'],
+  ['Shikhar Malik','Research Software Engineer','Malik develops research software for the documentation and comparative study of the corpus.'],
+  ['Josh Torres','Data Manager','Torres oversees the management of project data and the cartographic representation of archaeological sites.']
 ]
 export const members = ['Katherine Cohen','Isabella Iturrate','Maria Labatte','Giulia Moiraghi','Rebecca Rosen']
 export const advisors = [
