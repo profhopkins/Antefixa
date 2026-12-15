@@ -1,0 +1,17 @@
+---
+import Layout from '../Layout.astro'
+import {sections,studies,url} from '../site'
+export function getStaticPaths(){
+  const children={'object-library':[['object','Object Record']],exploration:studies,explanation:[['article','Article']],expansion:[]}
+  return sections.flatMap(([section,name])=>[
+    {params:{path:section},props:{section,title:name,links:children[section]}},
+    ...children[section].map(([slug,title])=>({params:{path:section+'/'+slug},props:{section,title,parent:name}}))
+  ])
+}
+const {section,title,parent,links=[]}=Astro.props
+---
+<Layout {title} {section} {parent}>
+<p class="intro">This {parent?'page':'section'} is in development.</p>
+<article>{links.map(([slug,label])=><a class="next" href={url(section+'/'+slug)}>{label} →</a>)}
+<a class="next" href={url('about/the-site')}>Guide to the site →</a></article>
+</Layout>

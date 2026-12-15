@@ -1,0 +1,8 @@
+---
+import {pictures,url} from './site'
+const {ids} = Astro.props
+---
+<figure>
+<div class="plate">{ids.map(id=><img src={url()+'images/'+id+'.jpg'} alt={pictures[id]}/>)}</div>
+<figcaption>{ids.length>1?'Details, left to right · ':''}{ids.map((id,i)=><>{i>0?' / ':''}<a href={'https://www.metmuseum.org/art/collection/search/'+id}>{pictures[id]}</a></>)}</figcaption>
+</figure>

@@ -1,0 +1,14 @@
+---
+import Layout from '../../Layout.astro'
+import {sections,url,pictures} from '../../site'
+const ids=[251423,248487,253581,252929]
+---
+<Layout title="The Site" section="about">
+<p class="intro">This site connects individual roof ornaments with the questions they help us answer. You can start with a single face or with a question about an entire region.</p>
+<article><h2>Four ways into the collection</h2>
+<p>Suppose you spot a trace of red on a Gorgon’s cheek. Where else does that color appear? The library will give you a starting point for comparing objects. From there, you’ll be able to move between related examples, the essays that discuss them and the methods used to study them.</p>
+<p>The four sections below are in development. The photographs on these pages are examples from The Metropolitan Museum of Art. Each linked caption opens the museum’s record.</p></article>
+<div class="grid">{sections.map(([slug,label,description],i)=><section>
+<a href={url(slug)}><img src={url()+'images/'+ids[i]+'.jpg'} alt={pictures[ids[i]]}/><h2>{label} →</h2></a>
+<p>{description}</p></section>)}</div>
+</Layout>
