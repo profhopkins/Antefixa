@@ -1,10 +1,15 @@
 ---
 import Layout from '../Layout.astro'
-import Plate from '../Plate.astro'
 import {url} from '../site'
 ---
 <Layout title="The Antefixa Project">
 <p class="intro">For nearly six centuries, terracotta was the principal medium of architectural sculpture in central Italy. In the clay, the modelling and the polychromy of sacred roofs, we trace the movement of artisans and the transmission of their knowledge across the peninsula.</p>
-<Plate ids={['fragments']}>Architectural terracottas from central Italy. Details of three fragments.</Plate>
+<figure class="antemnae">
+  <div>
+    <img src={url()+'images/antemnae-front.jpg'} width="1793" height="2592" alt="Front of the terracotta head, with modelled curls and traces of paint around the eyes"/>
+    <img src={url()+'images/antemnae-back.jpg'} width="1893" height="2266" alt="Reverse of the head, showing the worked clay and the support on which it is mounted"/>
+  </div>
+  <figcaption>Terracotta head from Antemnae, front and reverse. Rome, Museo Nazionale Etrusco di Villa Giulia.</figcaption>
+</figure>
 <a class="next" href={url('about/the-project')}>The Project →</a>
 </Layout>
