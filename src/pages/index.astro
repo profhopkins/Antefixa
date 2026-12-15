@@ -1,4 +1,5 @@
 ---
+import Mark from "../Mark.astro"
 import Layout from '../Layout.astro'
 import {url} from '../site'
 ---
@@ -12,4 +13,9 @@ import {url} from '../site'
   <figcaption>Terracotta head from Antemnae, front and reverse. Rome, Museo Nazionale Etrusco di Villa Giulia.</figcaption>
 </figure>
 <a class="next" href={url('about/the-project')}>The Project →</a>
+<section class="funding" aria-labelledby="funding-title">
+  <h2 id="funding-title">Funding</h2>
+  <Mark id="neh"/>
+  <Mark id="loeb"/>
+</section>
 </Layout>
