@@ -54,5 +54,26 @@ parent && <a class="back" href={url(section)}>← {parent}</a>}
 <h1>{title}</h1>
 <slot/>
 </main>
-<footer><div class="wrap">© The Antefixa Project <nav aria-label="Footer"><a href={url('about/team-and-collaborators')}>Team and Collaborators</a><a href={url('about/support-us')}>Support</a></nav></div></footer>
+<footer>
+  <div class="wrap footer-inner">
+    <div class="universities">
+      <img src={url()+'marks/nyu.png'} alt="New York University"/>
+      <img src={url()+'marks/pavia.png'} alt="Università di Pavia"/>
+    </div>
+    <div class="footer-info">
+      <nav aria-label="Footer">
+        <a href={url('about/team-and-collaborators')}>Team and Collaborators</a>
+        <a href={url('about/support-us')}>Support</a>
+        <a class="instagram" href="https://www.instagram.com/antefixaproject/" aria-label="The Antefixa Project on Instagram" title="@antefixaproject">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="6"/>
+            <circle cx="12" cy="12" r="4.6"/>
+            <circle cx="17.6" cy="6.4" r="1.25" fill="currentColor" stroke="none"/>
+          </svg>
+        </a>
+      </nav>
+      <span>© The Antefixa Project</span>
+    </div>
+  </div>
+</footer>
 </body></html>

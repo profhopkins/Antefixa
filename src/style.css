@@ -11,7 +11,7 @@ a:hover{color:var(--red)}
 .skip{position:absolute;top:-10em;background:white}
 .skip:focus{top:0}
 header,footer{background:var(--lapis);color:#fff}
-.bar,nav,.brand,footer div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bar,nav,.brand,.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .bar{min-height:80px;gap:18px;padding:12px 0}
 .brand{font-size:25px;letter-spacing:-1px;gap:12px}
 header a:hover,header [aria-current],footer a:hover{color:#aee4ff}
@@ -48,7 +48,6 @@ body{font-size:1rem}
 nav{font-size:14px;gap:2px 16px}
 main.wrap{padding:20px 0 60px}
 .grid{grid-template-columns:1fr;gap:24px}
-footer div{gap:12px}
 }
 .brand img{object-fit:contain}
 .plate{display:flex;gap:8px;align-items:center}
@@ -167,4 +166,18 @@ footer{border-top:3px solid var(--blue)}
 @media(max-width:600px){
   .brand img{width:42px;height:44px}
   .directory p{font-size:inherit}
+}
+.footer-inner{gap:24px}
+.universities{display:grid;gap:12px;width:205px;mix-blend-mode:screen}
+.universities img{display:block;width:100%}
+.footer-info{display:grid;justify-items:end;gap:6px;color:#c6d9ee}
+.footer-info nav{color:white;gap:18px;font-size:14px}
+.instagram{display:grid;place-items:center;width:44px;height:44px;border:0}
+.footer-info span{padding-right:10px;font-size:13px}
+@media(max-width:660px){
+  .footer-inner{flex-direction:column-reverse;gap:22px}
+  .footer-info{justify-items:center}
+  .footer-info span{padding:0}
+  .footer-info nav{justify-content:center;gap:4px 12px}
+  .universities{width:180px}
 }
