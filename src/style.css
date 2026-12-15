@@ -102,3 +102,15 @@ article figure{margin:32px 0}
 .team-intro p{margin-top:22px}
 .partners .mark img{min-width:0}
 }
+.bar nav{gap:4px 21px}
+.about-menu{position:relative}
+.about-menu summary{cursor:pointer;list-style:none;padding:6px 0;border-bottom:2px solid transparent}
+.about-menu summary::-webkit-details-marker{display:none}
+.about-menu summary::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 2px 3px 9px}
+.about-menu[open] summary::after{transform:rotate(225deg);margin-bottom:0}
+.about-menu summary:is(.active,:hover),.about-menu[open] summary{color:#f1a47e;border-color:currentColor}
+.about-menu div{position:absolute;z-index:5;top:calc(100% + 6px);left:-12px;min-width:158px;background:#22211f;padding:6px;box-shadow:0 8px 18px #0003}
+.about-menu a{display:block;padding:11px 14px;border:0}
+.about-menu a:is(:hover,:focus-visible){background:#403934}
+@media(max-width:1200px){.bar{flex-direction:column;gap:10px}.bar nav{justify-content:center}}
+@media(max-width:600px){.bar nav{gap:3px 15px}}

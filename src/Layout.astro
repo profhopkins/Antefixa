@@ -2,7 +2,8 @@
 import {sections,url} from './site'
 import './style.css'
 const {title,section='',parent} = Astro.props
-const nav = [['about','About'],...sections]
+const nav = [...sections,['about/team-and-collaborators','Team and Collaborators'],['about/support-us','Support']]
+const about = [['about/the-project','The Project'],['about/the-site','The Site']]
 ---
 <!doctype html>
 <html lang="en">
@@ -16,15 +17,36 @@ const nav = [['about','About'],...sections]
 <header><div class="wrap bar">
 <a class="brand" href={url()}>
 <img src={url()+"images/antefixa.jpg"} alt="" width="68" height="72"/> The Antefixa Project</a>
-<nav aria-label="Main">{nav.map(([slug,name])=><a href={url(slug)} aria-current={section===slug?'true':undefined}>{name}</a>)}</nav>
+<nav aria-label="Main">
+<details class="about-menu">
+<summary class:list={{active:section==='about'}}>About</summary>
+<div>{about.map(([slug,name])=><a href={url(slug)} aria-current={title===name?'page':undefined}>{name}</a>)}</div>
+</details>
+{nav.map(([slug,name])=><a href={url(slug)} aria-current={section===slug?'true':undefined}>{name}</a>)}
+</nav>
 </div></header>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.about-menu')!
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target as Node)) menu.open = false
+  })
+  menu.addEventListener('focusout', event => {
+    if (!menu.contains(event.relatedTarget as Node)) menu.open = false
+  })
+  menu.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      menu.open = false
+      menu.querySelector('summary')?.focus()
+    }
+  })
+</script>
 <main class="wrap" id="main">
-{section==='about' ? <nav class="sub" aria-label="About"><a href={url('about/the-project')} aria-current={title==='The Project'?'page':undefined}>The Project</a><a href={url('about/the-site')} aria-current={title==='The Site'?'page':undefined}>The Site</a>
-<a href={url('about/team-and-collaborators')} aria-current={title==='Team and Collaborators'?'page':undefined}>Team and Collaborators</a>
-<a href={url('about/support-us')} aria-current={title==='Support Us'?'page':undefined}>Support Us</a></nav> :
+{section==='about' ? <nav class="sub" aria-label="About">
+{about.map(([slug,name])=><a href={url(slug)} aria-current={title===name?'page':undefined}>{name}</a>)}
+</nav> :
 parent && <a class="back" href={url(section)}>← {parent}</a>}
 <h1>{title}</h1>
 <slot/>
 </main>
-<footer><div class="wrap">© The Antefixa Project <nav aria-label="Footer"><a href={url('about/team-and-collaborators')}>Team and Collaborators</a><a href={url('about/support-us')}>Support Us</a></nav></div></footer>
+<footer><div class="wrap">© The Antefixa Project <nav aria-label="Footer"><a href={url('about/team-and-collaborators')}>Team and Collaborators</a><a href={url('about/support-us')}>Support</a></nav></div></footer>
 </body></html>
