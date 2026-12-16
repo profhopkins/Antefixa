@@ -6,20 +6,11 @@ const ids=['cerveteri','central-italy','moulds','clay']
 ---
 <Layout title="The Site" section="about">
 <p class="intro">We conceive of the site as an open scholarly publication in which the catalogue, the comparative study of objects and the interpretation of sacred craft are closely interdependent.</p>
-<div class="team-intro geography">
-<figure>
-<a href={url()+'images/sites-2026.webp'} aria-label="Open full-resolution map of central Italy"><img src={mapImage} alt={pictures['central-italy']}/></a>
-<figcaption id="map-credit">Map of central Italy with key project sites. Cartography: Joshua Torres, 2026. The Antefixa Project. © The Antefixa Project. Sources: OpenTopography (SRTM 30 m DEM); Natural Earth (modern coastline); Ancient World Mapping Center (ancient coastline and rivers); Pleiades Gazetteer (site coordinates).</figcaption>
-</figure>
-<div><h2>Constituting the corpus</h2>
-<p>Excavation, collecting and the subsequent division of finds among museums have dispersed the remains of individual roofs. Conversely, a single collection may preserve several generations of sculpture from the same sanctuary.</p>
-<p>In reconstituting these groups, we distinguish the circumstances of an object’s recovery from its presumed place of manufacture. The latter is itself a subject of inquiry.</p></div>
-</div>
 <article><h2>Organization of the publication</h2>
 <p>The unit of the catalogue is the individual object. The unit of comparison varies. A study of mould use may concern only the face of a figure, while an inquiry into the preparation of clay may draw together samples from several sculptural types and a considerable number of sites.</p>
 <p>The following four sections are in preparation.</p></article>
 <div class="grid">{sections.map(([slug,label,description],i)=><section>
 <a href={url(slug)}><img class:list={{'map-thumb':slug==='exploration'}} src={slug==='exploration'?mapImage:url()+'images/'+ids[i]+'.jpg'} alt={pictures[ids[i]]}/><h2>{label} →</h2></a>
 <p>{description}</p>
-{slug==='exploration' && <div class="map-credit"><a href="#map-credit">Map by Joshua Torres, 2026 · Full credit and sources</a></div>}</section>)}</div>
+{slug==='exploration' && <div class="map-credit"><a href={url('about/the-project')+'#map-credit'}>Map by Joshua Torres, 2026 · Full credit and sources</a></div>}</section>)}</div>
 </Layout>

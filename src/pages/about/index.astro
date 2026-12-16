@@ -1,12 +1,38 @@
 ---
 import Layout from '../../Layout.astro'
 import Plate from '../../Plate.astro'
-import {url} from '../../site'
+import {url,pictures} from '../../site'
+const falerii = url()+'images/falerii-pair.jpg'
+const mould = url()+'images/falerii-mould.jpg'
+const mapImage=url()+'images/sites-small.webp'
 ---
 <Layout title="The Project" section="about">
 <p class="intro">The Antefixa Project investigates the practices of artisans who fashioned the extraordinary sculpture of sanctuaries in central Italy between the seventh and first centuries BCE. We trace their contributions before and across the establishment of Rome’s political hegemony within the peninsula, as a means to recover the sacro-creative wisdom that made these divine figures possible.</p>
 <article>
 <p>We take our name from the Latin <em>antefixa</em>, a collective designation for all of the terracotta sculpture affixed to the wooden armature of a roof. The artisans who clad a building's timbers in fired clay gave form to an extensive sculptural ensemble that participated in deeply held beliefs. These included revetments that protected the beams and the figures that lined the eaves, occupied the pediment, and stood on rooftops. Our study encompasses the full range of this work: the whole preserved roof of each building we study.</p>
+</article>
+<div id="corpus" class="team-intro geography">
+<figure>
+<a href={url()+'images/sites-2026.webp'} aria-label="Open full-resolution map of central Italy"><img src={mapImage} alt={pictures['central-italy']}/></a>
+<figcaption id="map-credit">Map of central Italy with key project sites. Cartography: Joshua Torres, 2026. The Antefixa Project. © The Antefixa Project. Sources: OpenTopography (SRTM 30 m DEM); Natural Earth (modern coastline); Ancient World Mapping Center (ancient coastline and rivers); Pleiades Gazetteer (site coordinates).</figcaption>
+</figure>
+<div><h2>Constituting the corpus</h2>
+<p>Generations of scholars have distinguished types of architectural terracottas and established where and when each was in use. Drawing on these typologies, we first group roofs of a given period that share a sculptural element.</p>
+<p>For example, we find antefixes depicting dancing satyrs and maenads on 19 temples at Rome, Falerii, Veii and eight other sites across central Italy. Their distribution across linguistic, political and religious contexts is extraordinary.</p>
+<figure class="comparison">
+  <div>
+    <a href={falerii}><img src={falerii} alt="Antefix from Falerii showing a maenad on the left and a satyr on the right." /></a>
+    <a href={mould}><img src={mould} alt="The surviving portion of a terracotta mould from Falerii, with the figures in negative relief." /></a>
+  </div>
+  <figcaption>Antefix and mould of the type from Falerii (Museo Archeologico Nazionale dell’Agro Falisco).</figcaption>
+</figure>
+</div>
+</div>
+<article>
+<p>We then study every surviving fragment of each roof. Two roofs that share the same antefix type may differ considerably in the revetments that clad their beams. If we trace the distribution of those revetments across the map, a different group of sites comes into view.</p>
+<p>These connections tell us where the sculptures were used and how they were combined. We seek to understand how artisans shared the knowledge required to fashion and assemble these figures, how that knowledge travelled and how it shaped belief at each site.</p>
+</article>
+<article>
 <h2>The geography of sacred craft</h2>
 <p>The attribution of a temple to a city has considerable consequences for the history we write of its making. A roof excavated at Rome enters readily into a history of Roman architecture. The grounds for attributing to Rome the expertise of the people who fashioned its sculpture are considerably less secure.</p>
 <p>Across Etruria, Latium and the Faliscan territories, artisans reproduced closely related sculptural forms for sanctuaries whose communities differed in language, political affiliation and religious practice. With antefixes in particular, we can examine the repetition of a figure at two scales, along the eaves of a single roof and across sanctuaries separated by considerable distances.</p>
@@ -24,3 +50,9 @@ import {url} from '../../site'
 <a class="next" href={url('about/the-site')}>The Site →</a>
 </article>
 </Layout>
+
+<style>
+  .comparison div{max-width:240px;margin-inline:auto}
+  .comparison div{display:grid;grid-template-columns:1fr 1.0983fr;gap:10px}
+  .comparison img{display:block;width:100%;height:auto}
+</style>
