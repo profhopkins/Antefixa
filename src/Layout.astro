@@ -8,7 +8,7 @@ const about = [['about/the-project','The Project'],['about/the-site','The Site']
 const research = sections.filter(([slug])=>slug!=='object-library')
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en-US">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width"/>
@@ -24,6 +24,7 @@ const research = sections.filter(([slug])=>slug!=='object-library')
 <summary class:list={{active:section==='about'}}>About</summary>
 <div>{about.map(([slug,name])=><a href={url(slug)} aria-current={title===name?'page':undefined}>{name}</a>)}</div>
 </details>
+<a href={url('making-gods')} aria-current={section==='making-gods'?'page':undefined}>Making Gods</a>
 <a href={url('object-library')} aria-current={section==='object-library'?'true':undefined}>Object Library</a>
 <details class="dropdown research" name="main-menu">
 <summary class:list={{active:research.some(([slug])=>section===slug)}}>Research</summary>

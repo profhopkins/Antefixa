@@ -1,0 +1,93 @@
+---
+import Layout from '../Layout.astro'
+import Plate from '../Plate.astro'
+import {url} from '../site'
+const photo = (id:string) => url()+'images/'+id+'.jpg'
+const stages = [
+  ['Gathering materials', 'Artisans sought out clays, stones and organic matter, often drawing on several deposits for a single roof.', 'earth', 'Dry red earth', 'resources', 'Minerals, pumice, rock, dung and a quarry'],
+  ['Preparing the clay', 'They worked water and selected grains into the clay. In a broken edge we can still distinguish the ingredients of the mixture.', 'kneading', 'Hands working a mass of wet clay', 'fabric-optical', 'Dark grains in a sample of fired clay'],
+  ['Giving form', 'Clay pressed into the hollows of a mold emerged in relief. The deepest recesses gave the face its most prominent features.', 'satyr-negative', 'Hollow impression of a satyr’s face', 'satyr-painted', 'Painted satyr with arched brows and a curling mustache'],
+  ['Applying color', 'Artisans ground pigments and prepared paints. Under magnification, scattered grains of blue survive where the painted surface has worn away.', 'pigment', 'Finely ground blue pigment', 'blue-grains', 'Blue particles scattered across the surface under magnification']
+]
+---
+<Layout title="Making Gods" section="making-gods">
+<p class="intro">How did artisans make the terracotta figures that stood on the roofs of sanctuaries in central Italy? In a single fragment we can often trace much of the <em lang="fr">chaîne opératoire</em>, the sequence of practices by which earth and stone took the form and color of a god.</p>
+<div class="overview">
+  <img draggable="false" src={photo('curled-head')} alt="Fragment of a terracotta head with deeply modeled curls and traces of red on the cheek."/>
+  <div>
+    <h2>Making a god</h2>
+    <p>Look carefully at the curve of the eyebrow and eyelid on the left. To give it so fine an edge, the sculptor needed a clay supple enough to take the impression of a mold and firm enough to hold it when the face was lifted free. The creative knowledge necessary to model such a highly defined form required that the artisan not only know how to use their tools and bodily-known artistry, but also how to source and prepare a terracotta fabric capable of such a quality.</p>
+    <p>Terracotta, after all, is not clay. It is a recipe of specifically sourced clays and additives, which could be adjusted to produce fine or rough textures, depending on the exposure or structural requirements of a piece. This allowed for variations in durability, fineness, color, and density in a work, among other qualities.</p>
+    <p>Once the object was dry, color would enter into the making process. It might be added before firing in a kiln, in a slip laid over the face and hair, or afterward, with vivid colors to highlight the lips, eyes, or jewelry.</p>
+  </div>
+</div>
+<ol class="stages">
+  {stages.map(([name,description,left,lAlt,right,rAlt],i)=><li>
+    <div class="pair">
+      <img draggable="false" src={photo(left)} alt={lAlt}/>
+      <img draggable="false" src={photo(right)} alt={rAlt}/>
+    </div>
+    <h3><span>{i+1}</span> {name}</h3>
+    <p>{description}</p>
+  </li>)}
+</ol>
+<article>
+<h2>Sources and recipes</h2>
+<p>The search for the origins of a sculpture might begin at several places. Those who dug clay from a riverbank might have had to look some distance afield for the volcanic rock they mixed into it. The ocher with which they painted the figure might have come from a third deposit. Each material had its own history of extraction, preparation and transport.</p>
+<p>Some mineral grains occur naturally in clay. Artisans could remove coarse particles by dispersing the clay in water and allowing the heavier grains to settle. They could then grind and sieve rock to obtain grains of a particular size and mix them into the refined clay in measured proportions. The size and quantity of these additions affected how readily the clay took the impression of a mold and how much it shrank as it dried.</p>
+<figure>
+<div class="fabric">
+<div class="optical"><img draggable="false" src={photo('fabric-optical')} alt="Dark angular grains dispersed through a pale clay body under an optical microscope."/></div>
+<img draggable="false" src={url()+'images/fabric-sem.jpg'} alt="The same sample, with individual mineral grains visible in shades of gray."/>
+</div>
+<figcaption>Two views of a terracotta fabric under optical and scanning electron microscopes. The large triangular grain near the lower left provides a point of reference in both views.</figcaption>
+</figure>
+<p>We speak of a recipe because the proportions of the ingredients tell only part of the story. How long the mixture rested, how slowly a figure dried, the temperature of the kiln and the length of time it remained at that temperature all contributed to the qualities of the fired clay. At Satricum we have distinguished several fabrics among the sculptures of a single roof. Did artisans reserve a particular mixture for certain parts of the roof, or can we trace the use of successive batches across the ensemble?</p>
+
+<h2>From model to mold</h2>
+<p>By pressing clay over a model, an artisan took a negative impression of its features. Once dried and fired, this mold could yield many figures. Several molds could in turn be taken from a single model. An artisan could also take a fresh mold from a finished terracotta. As the clay shrank again in drying and firing, the figures of this second generation tended to be smaller.</p>
+<figure>
+<div class="pair satyr">
+  <img draggable="false" src={photo('satyr-negative')} alt={stages[2][3]}/>
+  <img draggable="false" src={photo('satyr-painted')} alt={stages[2][5]}/>
+</div>
+<figcaption>A mold for a satyr’s head and a painted example of the type. Follow the curve of the mustache from the hollow in the mold at left to the raised strands on the face at right.</figcaption>
+</figure>
+<p>Even the closest repetitions preserve something of the work of assembly. An artisan might press the face into one mold and the base into another, then join the two while the clay was still damp. A slight turn of the head at this juncture altered the position of every feature of the face in relation to the ornaments below it.</p>
+<Plate ids={['necklaces']}>Female antefixes compared in pairs. When we align the faces of the three-dimensional models, the necklaces fall out of register in the first two comparisons. In the third, the necklaces coincide but the bases differ in extent.</Plate>
+
+<h2>Layers of color</h2>
+<p>Painting could begin before a sculpture entered the kiln. A coat of finely suspended clay, or slip, gave the surface a color and texture of its own. Over this ground an artisan could lay successive coats of pigment. In firing, the fine particles of a clay-rich coating began to fuse with one another and with the body beneath them.</p>
+<p>Other colors could be applied to the fired sculpture once it had cooled. In painting <em>a freddo</em>, or cold painting, a binder held the pigment grains together and secured them to the surface. Some binders set as water evaporated. Others underwent chemical reactions as they cured, forming a durable film without further firing. Both techniques could contribute to the polychromy of a single figure.</p>
+<figure>
+<img class="section" draggable="false" src={url()+'images/blue-section.jpg'} alt="A narrow blue band follows the upper edge of a thicker, pale ocher layer in a magnified cross-section."/>
+<figcaption>A sample seen in section. The blue layer thins toward the edges of the paler material beneath it.</figcaption>
+</figure>
+<p>A cross-section gives us the order in which the layers were laid down. To establish when in that sequence the sculpture entered the kiln, we examine the contact between layers and look for changes in the minerals brought about by heat. Even a few grains of color can thus return us to a particular moment in the making of a figure.</p>
+</article>
+</Layout>
+<style>
+.overview,.stages{display:grid;align-items:center;gap:clamp(20px,4vw,44px);max-width:860px;margin:var(--space) auto}
+.overview{grid-template-columns:38fr 62fr}
+.overview img{width:100%;display:block;height:auto;object-fit:contain;background:#000;padding:7% 10%}
+.overview h2{margin:0}
+.overview p:last-child{margin-bottom:0}
+.stages{grid-template-columns:repeat(2,1fr);align-items:start;list-style:none;padding:0 0 var(--space);border-bottom:1px solid #bdcbd9;row-gap:26px}
+.stages h3{font-size:1.34rem;font-weight:400;line-height:1.2;color:var(--lapis);margin:14px 0 6px}
+.stages span{color:var(--red);margin-right:.3em}
+.stages p{margin:0;line-height:1.45}
+.pair,.fabric{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.pair img{width:100%;aspect-ratio:1;object-fit:cover}
+.stages li:nth-child(2) img:last-child{transform:rotate(-90deg)}
+.stages li:nth-child(3) .pair,.satyr{background:black}
+.stages li:nth-child(3) img,.satyr img{object-fit:contain}
+.satyr img{aspect-ratio: .72}
+.fabric{grid-template-columns: .797fr .75fr}
+.fabric img,.section{display:block;width:100%;height:auto}
+.optical{position:relative;aspect-ratio:844/1059}
+.optical img{position:absolute;top:100%;width:125.474%;transform-origin:top left;transform:rotate(-90deg)}
+@media(max-width:700px){
+.overview,.stages{grid-template-columns:1fr;max-width:460px}
+.overview img{width:75%;margin:auto}
+}
+</style>

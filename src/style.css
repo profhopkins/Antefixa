@@ -145,8 +145,8 @@ main>.intro+article>h2:first-child,.directory>h2:first-child{margin-top:0}
 .dropdown.research div{left:auto;right:-12px}
 .grid img.map-thumb{object-fit:contain;background:#fff}
 .map-credit{font:13px/1.5 Arial,sans-serif;color:#526176;margin-top:12px}
-@media(max-width:440px){
-  .bar nav{display:grid;grid-template-columns:auto auto;column-gap:28px}
+@media(max-width:480px){
+  .bar nav{max-width:320px;column-gap:14px}
   .dropdown.research div{left:-12px;right:auto}
   .dropdown div{max-width:65vw}
 }

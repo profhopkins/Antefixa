@@ -5,10 +5,10 @@ const mapImage=url()+'images/sites-small.webp'
 const ids=['cerveteri','central-italy','moulds','clay']
 ---
 <Layout title="The Site" section="about">
-<p class="intro">This site is an open scholarly publication of the project's catalogue, our comparative study of objects, and our interpretation of the archaeological, scientific, and computational results of our work. It also serves as a means to distribute our own workflows and practices for those who wish to adopt or adapt them.</p>
+<p class="intro">This site is an open scholarly publication of the project's catalog, our comparative study of objects, and our interpretation of the archaeological, scientific, and computational results of our work. It also serves as a means to distribute our own workflows and practices for those who wish to adopt or adapt them.</p>
 <article><h2>Organization of the publication</h2>
-<p>The unit of the catalogue is the individual object. The unit of comparison varies. A study of mould use may concern only the face of a figure, while an inquiry into the preparation of clay may draw together samples from several sculptural types and a considerable number of sites.</p>
-<p>The following four sections are in preparation.</p></article>
+<p>The unit of the catalog is the individual object. The unit of comparison varies. A study of mold use may concern only the face of a figure, while an inquiry into the preparation of clay may draw together samples from several sculptural types and a considerable number of sites.</p>
+</article>
 <div class="grid">{sections.map(([slug,label,description],i)=><section>
 <img draggable="false" class:list={{'map-thumb':slug==='exploration'}} src={slug==='exploration'?mapImage:url()+'images/'+ids[i]+'.jpg'} alt={pictures[ids[i]]}/><h2><a href={url(slug)}>{label} →</a></h2>
 <p>{description}</p>
