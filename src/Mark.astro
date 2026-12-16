@@ -5,5 +5,5 @@ const {id} = Astro.props
 const file='marks/'+id+(id==='neh'?'.jpg':'.png')
 ---
 <div class:list={['mark',id]}>
-<img src={url()+file} alt={institutions[id]}/>
+<img draggable="false" src={url()+file} alt={institutions[id]}/>
 </div>

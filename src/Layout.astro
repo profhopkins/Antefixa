@@ -17,8 +17,8 @@ const research = sections.filter(([slug])=>slug!=='object-library')
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap bar">
-<a class="brand" href={url()}>
-<img src={url()+"images/antefixa.jpg"} alt="" width="68" height="72"/><span>The Antefixa Project</span></a>
+<div class="brand">
+<img draggable="false" src={url()+"images/antefixa.jpg"} alt="" width="68" height="72"/><a href={url()}><span>The Antefixa Project</span></a></div>
 <nav aria-label="Main">
 <details class="dropdown" name="main-menu">
 <summary class:list={{active:section==='about'}}>About</summary>
@@ -59,8 +59,8 @@ parent && <a class="back" href={url(section)}>← {parent}</a>}
 <footer>
   <div class="wrap footer-inner">
     <div class="universities">
-      <img src={url()+'marks/nyu.png'} alt="New York University"/>
-      <img src={url()+'marks/pavia.png'} alt="Università di Pavia"/>
+      <img draggable="false" src={url()+'marks/nyu.png'} alt="New York University"/>
+      <img draggable="false" src={url()+'marks/pavia.png'} alt="Università di Pavia"/>
     </div>
     <div class="footer-info">
       <nav aria-label="Footer">
@@ -77,4 +77,9 @@ parent && <a class="back" href={url(section)}>← {parent}</a>}
     </div>
   </div>
 </footer>
+<script>
+  document.addEventListener('contextmenu', event => {
+    if (event.target instanceof HTMLImageElement) event.preventDefault()
+  })
+</script>
 </body></html>

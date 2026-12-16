@@ -3,6 +3,6 @@ import {pictures,url} from './site'
 const {ids} = Astro.props
 ---
 <figure>
-<div class="plate">{ids.map(id=><img src={url()+'images/'+id+'.jpg'} alt={pictures[id]}/>)}</div>
+<div class="plate">{ids.map(id=><img draggable="false" src={url()+'images/'+id+'.jpg'} alt={pictures[id]}/>)}</div>
 <figcaption><slot/></figcaption>
 </figure>

@@ -1,20 +1,34 @@
 ---
 import Layout from '../../Layout.astro'
+import Portrait from '../../Portrait.astro'
 import Mark from '../../Mark.astro'
 import {team,members,advisors} from '../../people'
 import {url} from '../../site'
 ---
 <Layout title="Team and Collaborators" section="about">
 <div class="team-intro">
-<img src={url()+'images/team.jpg'} alt="Members of the Antefixa Project gathered in a courtyard"/>
+<img draggable="false" src={url()+'images/team.jpg'} alt="Members of the Antefixa Project gathered in a courtyard"/>
 <p>The Antefixa Project is a collaboration between New York University and the Università di Pavia. Our research on architectural terracottas draws on the joint study of the same objects by art historians, archaeologists, conservators and materials scientists.</p>
 </div>
 <section class="directory">
-<h2>Project team</h2>
 {team.map(([name,role,bio,link])=><div class="person">
-<div><h3>{link ? <a href={link}>{name} <span aria-hidden="true">↗</span></a> : name}</h3><strong>{role}</strong></div>
+<div class="identity"><Portrait name={name}/><div><h3>{link ? <a href={link}>{name} <span aria-hidden="true">↗</span></a> : name}</h3><strong>{role}</strong></div></div>
 <p>{bio}</p></div>)}
-<ul class="names members">{members.map(name=><li>{name==='Giulia Moiraghi' ? <a href="https://terraeambiente.dip.unipv.it/it/ricerca-e-terza-missione/gruppi-e-linee-di-ricerca/scienze-della-terra-applicate/archeometria">{name} <span aria-hidden="true">↗</span><small>Archaeometry group, University of Pavia</small></a> : name}</li>)}</ul>
+<ul class="names members">{members.map(name=><li><div class="identity"><Portrait name={name}/>{name==='Giulia Moiraghi' ? <a href="https://terraeambiente.dip.unipv.it/it/ricerca-e-terza-missione/gruppi-e-linee-di-ricerca/scienze-della-terra-applicate/archeometria">{name} <span aria-hidden="true">↗</span><small>Archaeometry group, University of Pavia</small></a> : name}</div></li>)}</ul>
+<div class="fieldwork" id="fieldwork">
+  <figure>
+    <img draggable="false" src={url()+'images/team-photography.jpg'} width="1440" height="1079" loading="lazy" alt="A researcher positions a terracotta fragment under studio lights beside a laptop and a photographic scale." />
+    <figcaption>Photographing architectural terracottas at the Museo Nazionale Etrusco di Villa Giulia, 2025. <a href="https://www.instagram.com/p/DFp1t9kuV9X/?hl=en&amp;img_index=5">@antefixaproject ↗</a></figcaption>
+  </figure>
+  <figure>
+    <img draggable="false" src={url()+'images/team-villa-giulia.jpg'} width="1080" height="1080" loading="lazy" alt="Three researchers examine objects and record observations at a lamp-lit worktable." />
+    <figcaption>From left, Maria Pia Riccardi, Maya Musa and Giulia Moiraghi at the Museo Nazionale Etrusco di Villa Giulia, 2025. <a href="https://www.instagram.com/p/DfkkWXnBArz/">@antefixaproject ↗</a></figcaption>
+  </figure>
+  <figure>
+    <img draggable="false" src={url()+'images/team-pyrgi.jpg'} width="1080" height="1440" loading="lazy" alt="Team members examine terracotta fragments arranged on a table in museum storage." />
+    <figcaption>Architectural terracottas from Temples A and B at Pyrgi. <a href="https://www.instagram.com/p/DX8j9yZAkCR/">@antefixaproject ↗</a></figcaption>
+  </figure>
+</div>
 <h2>Institutional partners</h2>
 <p>We are indebted to the directors, curators, conservators and archaeological officials who have made their collections and archives available for study and contributed to the interpretation of the material.</p>
 <div class="partners">{['nyu','pavia','etru','romano','parco','pact','lazio'].map(id=><Mark id={id}/>)}</div>
@@ -23,3 +37,12 @@ import {url} from '../../site'
 <a class="next" href={url('about/support-us')}>Support Us →</a>
 </section>
 </Layout>
+
+<style>
+.identity{display:flex;align-items:center;gap:14px}
+.directory{padding-top:var(--space)}
+.fieldwork{display:grid;grid-template-columns:1.3346fr 1fr .75fr;gap:20px;margin:var(--space) auto}
+.fieldwork img{display:block;width:100%;height:auto}
+.fieldwork a{overflow-wrap:anywhere}
+@media(max-width:720px){.fieldwork{grid-template-columns:1fr;max-width:360px}}
+</style>

@@ -1,0 +1,25 @@
+---
+import {url} from './site'
+const {name} = Astro.props
+// Positions follow the left-to-right identifications in the Villa Giulia caption.
+const villa = ['team-villa-giulia.jpg','DfkkWXnBArz']
+const portraits = {
+  'Josh Torres':['team-josh.jpg','DEq2rCVtXWS',44,39,54],
+  'Hannah Loughlin':['team-hannah.jpg','DEi0v6Jyg_B',53,63,47],
+  'John Hopkins':['team-john.jpg','DFXwOJ5u1Dg',48,60,85],
+  'Emily Frank':['team-emily.jpg','DFQBHmCu1vL',37,36,27],
+  'Maria Pia Riccardi':[...villa,29,38,17],
+  'Maya Musa':[...villa,40,37,17],
+  'Giulia Moiraghi':[...villa,68,47,28],
+  'Shikhar Malik':['team-shikhar.jpg','DgtFI7pBtve',34,39,44]
+}
+const [file,,x,y,size] = portraits[name] || []
+---
+{file && <div class="portrait">
+  <img draggable="false" src={url()+'images/'+file} alt="" style={{width:10000/size+'%',left:50-x*100/size+'%',top:50-y*100/size+'%'}} />
+</div>}
+<style>
+.portrait{position:relative;display:block;flex:none;width:64px;aspect-ratio:1;overflow:hidden;border-radius:50%}
+.portrait img{position:absolute;max-width:none;height:auto}
+@media(max-width:900px){.portrait{width:54px}}
+</style>

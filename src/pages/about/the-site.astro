@@ -10,7 +10,7 @@ const ids=['cerveteri','central-italy','moulds','clay']
 <p>The unit of the catalogue is the individual object. The unit of comparison varies. A study of mould use may concern only the face of a figure, while an inquiry into the preparation of clay may draw together samples from several sculptural types and a considerable number of sites.</p>
 <p>The following four sections are in preparation.</p></article>
 <div class="grid">{sections.map(([slug,label,description],i)=><section>
-<a href={url(slug)}><img class:list={{'map-thumb':slug==='exploration'}} src={slug==='exploration'?mapImage:url()+'images/'+ids[i]+'.jpg'} alt={pictures[ids[i]]}/><h2>{label} →</h2></a>
+<img draggable="false" class:list={{'map-thumb':slug==='exploration'}} src={slug==='exploration'?mapImage:url()+'images/'+ids[i]+'.jpg'} alt={pictures[ids[i]]}/><h2><a href={url(slug)}>{label} →</a></h2>
 <p>{description}</p>
 {slug==='exploration' && <div class="map-credit"><a href={url('about/the-project')+'#map-credit'}>Map by Joshua Torres, 2026 · Full credit and sources</a></div>}</section>)}</div>
 </Layout>
