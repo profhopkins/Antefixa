@@ -5,18 +5,19 @@ import Layout from '../Layout.astro'
 import {url} from '../site'
 ---
 <Layout title="The Antefixa Project">
-<p class="intro">For nearly six centuries, terracotta was the principal medium of architectural sculpture in central Italy. In the clay, the modelling and the polychromy of sacred roofs, we trace the movement of artisans and the transmission of their knowledge across the peninsula.</p>
+<p class="intro">For nearly six centuries, the images of gods on temples in central Italy were crafted out of terracotta painted in vibrant colors. Tens of thousands of these sculptures remain, and they hold an extraordinary record of the knowledge and practices invested in their creation. Our project traces the work of artisans, their movements, and their contributions across the peninsula from the regional origins of divine images in anthropomorphic forms through the era of imperial occupation of the peninsula by Romans.</p>
 <figure class="antemnae">
   <div>
     <img class="front" src={url()+'images/antemnae-front.jpg'} width="1793" height="2592" alt="Front of the terracotta head, with modelled curls and traces of paint around the eyes"/>
     <img class="back-view" src={url()+'images/antemnae-back.jpg'} width="1893" height="2266" alt="Reverse of the head, showing the worked clay and the support on which it is mounted"/>
   </div>
-  <figcaption>Head of a god from temple pediment at Antemnae, late 4th century. Left: front; Right: back, with the fingerprints of its maker. Museo Nazionale Etrusco di Villa Giulia. Photos by Emily Frank for © Antefixa Project.</figcaption>
+  <figcaption>Head of a god from Antemnae.<br />Left: front. Right: back, with the fingerprints of its maker.<br />Late 4th century. By permission of the Museo Nazionale Etrusco di Villa Giulia. Photos by Emily Frank for © Antefixa Project.</figcaption>
 </figure>
 <a class="next" href={url('about/the-project')}>The Project →</a>
 <section class="funding" aria-labelledby="funding-title">
   <h2 id="funding-title">Funding</h2>
   <Mark id="neh"/>
-  <Mark id="loeb"/>
+  <Mark id="nyu"/>
+  <div class="loeb-name">Loeb<br />Classical<br />Library<br />Foundation</div>
 </section>
 </Layout>
