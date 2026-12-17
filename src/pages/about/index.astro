@@ -1,4 +1,5 @@
 ---
+import ImageCredit from '../../ImageCredit.astro'
 import Layout from '../../Layout.astro'
 import Plate from '../../Plate.astro'
 import {url,pictures} from '../../site'
@@ -24,7 +25,7 @@ const mapImage=url()+'images/sites-small.webp'
     <img draggable="false" src={falerii} alt="Antefix from Falerii showing a maenad on the left and a satyr on the right." />
     <img draggable="false" src={mold} alt="The surviving portion of a terracotta mold from Falerii, with the figures in negative relief." />
   </div>
-  <figcaption>Left: Antefix from Falerii (Museo Nazionale Etrusco di Villa Giulia, photo John Hopkins);<br />Right: mold of the same type from Falerii (Museo Archeologico Nazionale dell’Agro Falisco, photo John Hopkins).</figcaption>
+  <figcaption>Left: Antefix from Falerii (Museo Nazionale Etrusco di Villa Giulia).<br />Right: Mold of the same type from Falerii (Museo Archeologico Nazionale dell’Agro Falisco). Photos by John Hopkins.<ImageCredit both/></figcaption>
 </figure>
 </div>
 </div>

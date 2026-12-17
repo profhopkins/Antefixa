@@ -1,8 +1,9 @@
 ---
+import ImageCredit from './ImageCredit.astro'
 import {pictures,url} from './site'
 const {ids} = Astro.props
 ---
 <figure>
 <div class="plate">{ids.map(id=><img draggable="false" src={url()+'images/'+id+'.jpg'} alt={pictures[id]}/>)}</div>
-<figcaption><slot/></figcaption>
+<figcaption><slot/>{ids.includes('necklaces') && ' Visualization by Emily B. Frank and Hannah Loughlin.'}<ImageCredit museum={ids.includes('moulds')}/></figcaption>
 </figure>

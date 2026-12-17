@@ -1,4 +1,5 @@
 ---
+import ImageCredit from '../../ImageCredit.astro'
 import Layout from '../../Layout.astro'
 import Portrait from '../../Portrait.astro'
 import Mark from '../../Mark.astro'
@@ -7,7 +8,7 @@ import {url} from '../../site'
 ---
 <Layout title="Team and Collaborators" section="about">
 <div class="team-intro">
-<img draggable="false" src={url()+'images/team.jpg'} alt="Members of the Antefixa Project gathered in a courtyard"/>
+<figure><img draggable="false" src={url()+'images/team.jpg'} alt="Members of the Antefixa Project gathered in a courtyard"/><figcaption>Group photograph and team portraits © The Antefixa Project.</figcaption></figure>
 <p>The Antefixa Project is a collaboration between New York University and the Università di Pavia. Our research on architectural terracottas draws on the joint study of the same objects by art historians, archaeologists, conservators and materials scientists.</p>
 </div>
 <section class="directory">
@@ -18,15 +19,15 @@ import {url} from '../../site'
 <div class="fieldwork" id="fieldwork">
   <figure>
     <img draggable="false" src={url()+'images/team-photography.jpg'} width="1440" height="1079" loading="lazy" alt="A researcher positions a terracotta fragment under studio lights beside a laptop and a photographic scale." />
-    <figcaption>Photographing architectural terracottas at the Museo Nazionale Etrusco di Villa Giulia, 2025. <a href="https://www.instagram.com/p/DFp1t9kuV9X/?hl=en&amp;img_index=5">@antefixaproject ↗</a></figcaption>
+    <figcaption>Photographing architectural terracottas at the Museo Nazionale Etrusco di Villa Giulia, 2025. <a href="https://www.instagram.com/p/DFp1t9kuV9X/?hl=en&amp;img_index=5">@antefixaproject ↗</a><ImageCredit/></figcaption>
   </figure>
   <figure>
     <img draggable="false" src={url()+'images/team-villa-giulia.jpg'} width="1080" height="1080" loading="lazy" alt="Three researchers examine objects and record observations at a lamp-lit worktable." />
-    <figcaption>From left, Maria Pia Riccardi, Maya Musa and Giulia Moiraghi at the Museo Nazionale Etrusco di Villa Giulia, 2025. <a href="https://www.instagram.com/p/DfkkWXnBArz/">@antefixaproject ↗</a></figcaption>
+    <figcaption>From left, Maria Pia Riccardi, Maya Musa and Giulia Moiraghi at the Museo Nazionale Etrusco di Villa Giulia, 2025. <a href="https://www.instagram.com/p/DfkkWXnBArz/">@antefixaproject ↗</a><ImageCredit/></figcaption>
   </figure>
   <figure>
     <img draggable="false" src={url()+'images/team-pyrgi.jpg'} width="1080" height="1440" loading="lazy" alt="Team members examine terracotta fragments arranged on a table in museum storage." />
-    <figcaption>Architectural terracottas from Temples A and B at Pyrgi. <a href="https://www.instagram.com/p/DX8j9yZAkCR/">@antefixaproject ↗</a></figcaption>
+    <figcaption>Architectural terracottas from Temples A and B at Pyrgi. <a href="https://www.instagram.com/p/DX8j9yZAkCR/">@antefixaproject ↗</a><ImageCredit/></figcaption>
   </figure>
 </div>
 <h2>Institutional partners</h2>

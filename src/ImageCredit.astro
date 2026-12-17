@@ -1,0 +1,9 @@
+---
+const {museum = false, both = false} = Astro.props
+const villa = 'Museo Nazionale Etrusco di Villa Giulia'
+const falisco = 'Museo Archeologico Nazionale dell’Agro Falisco'
+---
+<span class="image-credit">© The Antefixa Project.{(museum || both) && ` Reproduced by permission of the ${villa}${both ? ' and the ' + falisco : ''}.`}</span>
+<style>
+.image-credit{display:block;margin-top:4px;font-size:12px;line-height:1.45}
+</style>

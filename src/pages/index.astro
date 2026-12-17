@@ -1,4 +1,5 @@
 ---
+import ImageCredit from '../ImageCredit.astro'
 import '../antemnae.css'
 import Mark from "../Mark.astro"
 import Layout from '../Layout.astro'
@@ -11,7 +12,7 @@ import {url} from '../site'
     <img draggable="false" class="front" src={url()+'images/antemnae-front.jpg'} width="1793" height="2592" alt="Front of the terracotta head, with modeled curls and traces of paint around the eyes"/>
     <img draggable="false" class="back-view" src={url()+'images/antemnae-back.jpg'} width="1893" height="2266" alt="Reverse of the head, showing the worked clay and the support on which it is mounted"/>
   </div>
-  <figcaption>Head of a god from Antemnae.<br />Left: front. Right: back, with the fingerprints of its maker.<br />Late 4th century. By permission of the Museo Nazionale Etrusco di Villa Giulia. Photos by Emily Frank for © Antefixa Project.</figcaption>
+  <figcaption>Head of a god from Antemnae.<br />Left: front. Right: back, with the fingerprints of its maker.<br />Late 4th century. Photos by Emily Frank.<ImageCredit museum/></figcaption>
 </figure>
 <a class="next" href={url('about/the-project')}>The Project →</a>
 <section class="funding" aria-labelledby="funding-title">
