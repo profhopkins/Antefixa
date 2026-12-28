@@ -30,16 +30,16 @@ const csvUrl = `${base.endsWith("/") ? base : `${base}/`}map-data/sites_web.csv`
     if (mapElement && !mapElement.dataset.initialized) {
       mapElement.dataset.initialized = "true";
 
-      // 1. INITIALIZE MAP
-      const map = L.map("antefixa-map", {
-        minZoom: 6,
-        maxZoom: 9,
-        maxBounds: [
-          [40.9, 11.2],
-          [44, 13.5],
-        ],
-        maxBoundsViscosity: 1.0,
-      }).setView([42.1, 12.2], 7);
+    // 1. INITIALIZE MAP
+    const map = L.map("antefixa-map", {
+    minZoom: 7,
+    maxZoom: 9,
+    maxBounds: [
+        [37.0, 6.0],   // Southwest
+        [47.0, 18.0],  // Northeast
+    ],
+    maxBoundsViscosity: 0.5,
+    }).setView([42.1, 12.2], 7);
 
       // 2. REGIONAL LABEL PANE
       map.createPane("regionLabels");
