@@ -1,0 +1,275 @@
+
+---
+const base = import.meta.env.BASE_URL;
+---
+
+<div class="archaeological-map">
+  <div id="antefixa-map"></div>
+</div>
+
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<script
+  is:inline
+  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+></script>
+
+<script
+  is:inline
+  src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"
+></script>
+
+<script define:vars={{ csvUrl: `${base}map-data/sites_web.csv` }}>
+  // Prevent duplicate initialization if the page is re-rendered.
+  if (window.L && window.Papa) {
+    const mapElement = document.getElementById("antefixa-map");
+
+    if (mapElement && !mapElement.dataset.initialized) {
+      mapElement.dataset.initialized = "true";
+
+      // 1. INITIALIZE MAP
+      const map = L.map("antefixa-map", {
+        minZoom: 6,
+        maxZoom: 9,
+        maxBounds: [
+          [40.9, 11.2],
+          [44, 13.5],
+        ],
+        maxBoundsViscosity: 1.0,
+      }).setView([42.1, 12.2], 7);
+
+      // 2. REGIONAL LABEL PANE
+      map.createPane("regionLabels");
+      map.getPane("regionLabels").style.zIndex = 650;
+      map.getPane("regionLabels").style.pointerEvents = "none";
+
+      // 3. ESRI TERRAIN BASEMAP
+      L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Terrain_Base/MapServer/tile/{z}/{y}/{x}",
+        {
+          minZoom: 6,
+          maxZoom: 13,
+          maxNativeZoom: 13,
+          attribution: "Tiles © Esri, USGS, TANA, DeLorme, and NPS",
+        }
+      ).addTo(map);
+
+      // 4. REGIONAL ANNOTATIONS
+      const regionLabels = [
+        {
+          name: "ETRURIA",
+          coords: [42.55, 11.85],
+          className: "region-label",
+        },
+        {
+          name: "LATIUM",
+          coords: [41.55, 12.85],
+          className: "region-label",
+        },
+        {
+          name: "Tyrrhenian Sea",
+          coords: [41.25, 10.75],
+          className: "sea-label",
+        },
+      ];
+
+      regionLabels.forEach((region) => {
+        L.marker(region.coords, {
+          pane: "regionLabels",
+          interactive: false,
+          icon: L.divIcon({
+            className: region.className,
+            html: region.name,
+            iconSize: [180, 30],
+            iconAnchor: [90, 15],
+          }),
+        }).addTo(map);
+      });
+
+      // 5. INDIVIDUAL LABEL OFFSETS
+      const labelOffsets = {
+        1: [-33, -2],
+        2: [-18, 12],
+        4: [16, -16],
+        8: [25, -12],
+        10: [-20, -16],
+        11: [-30, -5],
+        12: [25, 0],
+        13: [25, -8],
+        15: [38, 5],
+        19: [-5, 18],
+        21: [-24, -18],
+        22: [-25, 15],
+        23: [25, 2],
+        24: [15, 18],
+        28: [20, -10],
+      };
+
+      const markerLayer = L.layerGroup().addTo(map);
+      const siteMarkers = [];
+
+      // 6. HTML ESCAPING
+      function escapeHTML(value) {
+        return String(value ?? "").replace(
+          /[&<>"']/g,
+          (char) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[char]
+        );
+      }
+
+      // 7. SITE LABEL VISIBILITY
+      function updateSiteLabels() {
+        const showLabels = map.getZoom() >= 8;
+
+        siteMarkers.forEach((marker) => {
+          const offset = labelOffsets[marker.siteId] || [0, -16];
+
+          marker.unbindTooltip();
+
+          marker.bindTooltip(escapeHTML(marker.featureName), {
+            permanent: showLabels,
+            direction: "center",
+            offset: L.point(offset[0], offset[1]),
+            className: "site-label",
+            opacity: 1,
+          });
+        });
+      }
+
+      // 8. LOAD ARCHAEOLOGICAL SITES
+      Papa.parse(csvUrl, {
+        download: true,
+        header: true,
+        skipEmptyLines: true,
+
+        complete: function (results) {
+          results.data.forEach((site) => {
+            const latitude = parseFloat(site.latitude);
+            const longitude = parseFloat(site.longitude);
+
+            if (
+              !Number.isFinite(latitude) ||
+              !Number.isFinite(longitude)
+            ) {
+              console.warn("Invalid coordinates:", site);
+              return;
+            }
+
+            const marker = L.circleMarker(
+              [latitude, longitude],
+              {
+                radius: 5,
+                color: "#35483b",
+                weight: 1.5,
+                fillColor: "#899b80",
+                fillOpacity: 0.95,
+              }
+            ).addTo(markerLayer);
+
+            marker.featureName = site.site_name;
+            marker.siteId = Number(site.site_id);
+
+            marker.bindTooltip(escapeHTML(site.site_name), {
+              permanent: false,
+              direction: "top",
+              offset: [0, -7],
+              className: "site-label",
+              opacity: 1,
+            });
+
+            siteMarkers.push(marker);
+          });
+
+          updateSiteLabels();
+
+          console.log(
+            `Loaded ${siteMarkers.length} archaeological sites.`
+          );
+
+          if (results.errors.length > 0) {
+            console.warn("CSV parsing warnings:", results.errors);
+          }
+        },
+
+        error: function (error) {
+          console.error("CSV loading error:", error);
+        },
+      });
+
+      map.on("zoomend", updateSiteLabels);
+    }
+  }
+</script>
+
+<style>
+  .archaeological-map {
+    width: 100%;
+    margin: 1.5rem 0 2rem;
+  }
+
+  #antefixa-map {
+    width: 100%;
+    height: min(72vh, 760px);
+    min-height: 480px;
+    background: #f5f3ed;
+  }
+
+  :global(.region-label) {
+    background: transparent;
+    border: none;
+    color: #54594e;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: normal;
+    letter-spacing: 5px;
+    white-space: nowrap;
+    text-align: center;
+    opacity: 0.85;
+    pointer-events: none;
+  }
+
+  :global(.sea-label) {
+    background: transparent;
+    border: none;
+    color: #537e80;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-style: italic;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    text-align: center;
+    opacity: 0.9;
+    pointer-events: none;
+  }
+
+  :global(.leaflet-tooltip.site-label) {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    color: #35483b;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    font-weight: normal;
+    white-space: nowrap;
+    text-align: center;
+    text-shadow:
+      1px 1px 2px #f5f3ed,
+      -1px -1px 2px #f5f3ed,
+      1px -1px 2px #f5f3ed,
+      -1px 1px 2px #f5f3ed,
+      0 0 4px #f5f3ed;
+  }
+
+  :global(.leaflet-tooltip.site-label::before) {
+    display: none;
+  }
+</style>
