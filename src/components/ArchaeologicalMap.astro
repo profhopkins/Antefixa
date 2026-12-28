@@ -1,6 +1,7 @@
 
 ---
 const base = import.meta.env.BASE_URL;
+const csvUrl = `${base.endsWith("/") ? base : `${base}/`}map-data/sites_web.csv`;
 ---
 
 <div class="archaeological-map">
@@ -22,8 +23,7 @@ const base = import.meta.env.BASE_URL;
   src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"
 ></script>
 
-<script define:vars={{ csvUrl: `${base}map-data/sites_web.csv` }}>
-  // Prevent duplicate initialization if the page is re-rendered.
+<script define:vars={{ csvUrl }}>  // Prevent duplicate initialization if the page is re-rendered.
   if (window.L && window.Papa) {
     const mapElement = document.getElementById("antefixa-map");
 
